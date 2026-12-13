@@ -1,0 +1,4 @@
+eTwinning logosu üst çubuğa, giriş ekranına ve menüye eklendi; renkler logodaki lacivert ve sarıya göre yenilendi.
+E-postalar erasmusprojectankara@gmail.com adresinden gönderilir; Site ayarları'na Gmail kurulum rehberi eklendi.
+Kendi kendini güncelleme: yeni sürümler sunucuya kendiliğinden kurulur, telefonlardaki uygulama da sessizce yenilenir.
+Yönetim › Güncelleme sekmesi: sürüm durumu, geçmiş, önceki sürüme dönme ve elle paket yükleme.

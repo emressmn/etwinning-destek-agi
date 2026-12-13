@@ -1,0 +1,6 @@
+www/app/config.php
+www/app/.data/
+dist/
+__pycache__/
+*.etdyeni
+tools/test/*.png
