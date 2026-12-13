@@ -277,11 +277,12 @@
           ${bottom.map((m) => `<a href="${E.link(m.id)}">${icon(m.icon)}<span>${esc(m.title)}</span>${m.count && m.count() ? `<span class="cnt">${m.count()}</span>` : ''}</a>`).join('')}
           ${S.memberships.length > 1 ? `<button data-act="switchProgram">${icon('switch')}<span>Program değiştir</span><span class="muted small" style="margin-left:auto">${esc(E.programName())}</span></button>` : ''}
           ${canInstall() ? `<button data-act="installApp">${icon('install')}<span>Uygulamayı ana ekrana ekle</span></button>` : ''}
+          <a href="tanitim">${icon('star')}<span>Tanıtım ve kullanım</span></a>
           <a href="${E.link('gizlilik')}">${icon('shield')}<span>Aydınlatma metni</span></a>
           <button data-act="logout">${icon('logout')}<span>Çıkış yap</span></button>
         </div></div>
         <div class="menu-foot">${E.logoImg(E.cfg(), 'menu-logo', 'light')}${E.cfg().logoNote ? `<p>${esc(E.cfg().logoNote)}</p>` : ''}
-        <p>${esc((S.site && S.site.name) || '')} · ${esc(p ? p.name : '')} · v${esc(S.boot.version || '')}${S.lastSync ? ` · Son eşitleme ${E.ago(S.lastSync)}` : ''}</p></div>`;
+        <p>${esc((S.site && S.site.name) || '')} · ${esc(p ? p.name : '')} · v${esc(S.boot.version || '')}${S.site && S.site.credit ? ' · ' + esc(S.site.credit) : ''}${S.lastSync ? ` · Son eşitleme ${E.ago(S.lastSync)}` : ''}</p></div>`;
     },
   });
 

@@ -22,7 +22,7 @@ return [
             if (!array_key_exists('logo', $c)) {
                 $c['logo'] = 'etwinning';
                 $c['logoTitle'] = 'Destek Ağı';
-                $c['logoNote'] = 'eTwinning, Avrupa Komisyonu’nun Erasmus+ programı kapsamındaki bir girişimidir. Bu uygulama Yenimahalle İlçe MEM eTwinning ekibinin destek ağıdır; resmî eTwinning platformu değildir.';
+                $c['logoNote'] = 'eTwinning, Avrupa Komisyonu’nun Erasmus+ programı kapsamındaki bir girişimidir. Bu uygulama Yenimahalle İlçe MEM AR-GE ekibinin destek ağıdır; resmî eTwinning platformu değildir.';
             }
             q('UPDATE ' . t('programs') . ' SET config = ?, rev = ? WHERE id = ?',
                 [json_encode($c, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), next_rev(), 'etwinning']);
@@ -32,6 +32,21 @@ return [
         }
         if ((string) setting('contact_email', '') === '') {
             setting_set('contact_email', 'erasmusprojectankara@gmail.com');
+        }
+    },
+    '1.2.0' => function (): void {
+        // Açıklama notu AR-GE ekibi olarak güncellenir (yönetici değiştirmediyse); tasarım satırı eklenir
+        $r = q1('SELECT config FROM ' . t('programs') . ' WHERE id = ?', ['etwinning']);
+        if ($r) {
+            $c = json_decode($r['config'], true) ?: [];
+            if (($c['logoNote'] ?? '') === 'eTwinning, Avrupa Komisyonu’nun Erasmus+ programı kapsamındaki bir girişimidir. Bu uygulama Yenimahalle İlçe MEM eTwinning ekibinin destek ağıdır; resmî eTwinning platformu değildir.') {
+                $c['logoNote'] = 'eTwinning, Avrupa Komisyonu’nun Erasmus+ programı kapsamındaki bir girişimidir. Bu uygulama Yenimahalle İlçe MEM AR-GE ekibinin destek ağıdır; resmî eTwinning platformu değildir.';
+                q('UPDATE ' . t('programs') . ' SET config = ?, rev = ? WHERE id = ?',
+                    [json_encode($c, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), next_rev(), 'etwinning']);
+            }
+        }
+        if (setting('credit') === null) {
+            setting_set('credit', 'Tasarım: Emre Şişman');
         }
     },
 ];

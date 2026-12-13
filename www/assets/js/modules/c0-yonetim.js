@@ -139,6 +139,7 @@
         <div class="cols" style="margin-top:0;gap:0 16px"><label class="f">Site adı<input name="s-name" value="${esc(s.site_name)}" required></label><label class="f">Site adresi<input name="s-url" value="${esc(s.site_url)}"></label></div>
         <label class="f">Yeni kayıtlar<select name="s-reg">${E.opts([{ id: 'approval', name: 'Yönetici onayıyla açılır (önerilen)' }, { id: 'open', name: 'Hemen açılır' }], s.registration)}</select></label>
         <label class="f">İletişim ve kurtarma e-postası <small>Kayıt ekranında, aydınlatma metninde ve şifre yardımında gösterilir</small><input name="s-contact" type="email" value="${esc(s.contact_email || '')}"></label>
+        <label class="f">Alt bilgi <small>Menünün ve giriş ekranının altında görünür; ör. “Tasarım: Ad Soyad”</small><input name="s-credit" value="${esc(s.credit || '')}" maxlength="120"></label>
         <label class="check f"><input type="checkbox" name="s-verify"${s.email_verify ? ' checked' : ''}> <span>Kayıtta e-posta doğrulaması iste <small class="muted">(e-posta gönderimi çalışıyorsa açın)</small></span></label>
       </div></section>
       <section class="card"><h2>E-posta gönderimi</h2><p class="muted small">Şifre sıfırlama, kayıt onayı ve bildirim e-postaları için.</p>
@@ -320,7 +321,7 @@
       saveSite: async (f) => {
         const v = (n) => ($(`[name="${n}"]`, f) || {}).value || '';
         const body = {
-          save: true, site_name: v('s-name'), site_url: v('s-url'), registration: v('s-reg'), email_verify: $('[name="s-verify"]', f).checked, privacy_text: v('s-privacy'), contact_email: v('s-contact'),
+          save: true, site_name: v('s-name'), site_url: v('s-url'), registration: v('s-reg'), email_verify: $('[name="s-verify"]', f).checked, privacy_text: v('s-privacy'), contact_email: v('s-contact'), credit: v('s-credit'),
           mail: { driver: v('m-driver'), from: v('m-from'), from_name: v('m-from_name'), host: v('m-host'), port: Number(v('m-port')) || 587, secure: v('m-secure'), user: v('m-user'), pass: v('m-pass') },
         };
         const r = await E.run(() => E.api('admin/settings', body), 'Site ayarları kaydedildi.', f.querySelector('[type=submit]'));

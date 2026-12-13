@@ -36,12 +36,14 @@
         <li>${icon('award')}<span>Kalite etiketi başvurunuzu adım adım hazırlayın.</span></li>
         <li>${icon('install')}<span>Telefonunuza uygulama olarak kurun, bildirimleri kaçırmayın.</span></li>
       </ul>
-      ${p.logoNote ? `<p class="hero-note only-desk">${esc(p.logoNote)}</p>` : ''}
+      <a class="hero-tour" href="tanitim">${icon('right')}<span>Neler yapabilirsiniz? Tanıtımı izleyin</span></a>
+      ${p.logoNote || credit() ? `<p class="hero-note only-desk">${esc(p.logoNote || '')}${credit() ? `<span>${esc(credit())}</span>` : ''}</p>` : ''}
     </section>`;
   }
+  function credit() { return (S.site && S.site.credit) || ''; }
   function note() {
     const p = activePrograms()[0] || {};
-    return p.logoNote ? `<p class="auth-note only-phone">${esc(p.logoNote)}</p>` : '';
+    return p.logoNote || credit() ? `<p class="auth-note only-phone">${esc(p.logoNote || '')}${credit() ? `<span>${esc(credit())}</span>` : ''}</p>` : '';
   }
 
   const pwField = (id, label, auto, hint = '') => `<label class="f" for="${id}">${esc(label)}${hint ? ` <small>${esc(hint)}</small>` : ''}<span class="pw-wrap"><input id="${id}" type="password" autocomplete="${auto}" required minlength="8"><button type="button" data-act="togglePw" data-for="${id}" aria-label="Şifreyi göster">${icon('eye')}</button></span></label>`;

@@ -119,6 +119,7 @@ if (etd_installed()) {
                 : ['driver' => 'mail', 'from' => 'bildirim@' . preg_replace('/^www\./', '', $host), 'from_name' => $form['site_name'], 'host' => '', 'port' => 587, 'secure' => 'tls', 'user' => '', 'pass' => '']);
             setting_set('update', update_defaults());
             setting_set('db_version', ETD_VERSION);
+            setting_set('credit', (string) ($defaults['credit'] ?? ''));
             setting_set('vapid', ['public' => $vpub, 'private' => $vpriv]);
             setting_set('installed_at', date('c'));
 

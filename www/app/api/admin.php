@@ -310,6 +310,9 @@ return [
             setting_set('privacy_text', str_in($b['privacy_text'] ?? '', 30000));
             $contact = mb_strtolower(str_in($b['contact_email'] ?? '', 190));
             setting_set('contact_email', valid_email($contact) ? $contact : '');
+            if (array_key_exists('credit', $b)) {
+                setting_set('credit', str_in($b['credit'] ?? '', 120));
+            }
             $mi = is_array($b['mail'] ?? null) ? $b['mail'] : [];
             $from = mb_strtolower(str_in($mi['from'] ?? '', 190));
             $newMail = [
@@ -330,7 +333,7 @@ return [
         return [
             'site_name' => setting('site_name', ''), 'site_url' => setting('site_url', base_url()),
             'registration' => setting('registration', 'approval'), 'email_verify' => (bool) setting('email_verify', false),
-            'privacy_text' => setting('privacy_text', ''), 'contact_email' => setting('contact_email', ''),
+            'privacy_text' => setting('privacy_text', ''), 'contact_email' => setting('contact_email', ''), 'credit' => setting('credit', ''),
             'mail' => array_merge($mail, ['pass' => '', 'hasPass' => $mail['pass'] !== '']), 'mailProblem' => mail_problem(),
             'php' => PHP_VERSION, 'version' => ETD_VERSION,
         ];

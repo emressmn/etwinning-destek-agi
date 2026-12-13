@@ -145,7 +145,7 @@ Sunucunun güncelleme adımları:
 
 Sağlık denetimi geçmezse yedek geri yüklenir ve o sürüm "atlanacak" olarak işaretlenir. Son 3 yedek saklanır.
 
-Sunucu GitHub'a ulaşamıyorsa `python3 tools/release.py --paket` ile `dist/etd-<sürüm>.guncelleme` paketi üretilir. Bu paket Yönetim › Güncelleme sekmesinden yüklenir. İlk kurulum paketini `--zip` üretir.
+Sunucu GitHub'a ulaşamıyorsa `python3 tools/release.py --paket --fark <kurulu sürümün commit'i>` ile `dist/etd-<sürüm>.guncelleme` paketi üretilir. `--fark` yalnızca değişen dosyaları koyar; sunucuların çoğunda yükleme sınırı 2 MB olduğu için tam paket (video dahil) yüklenemeyebilir. Bu paket Yönetim › Güncelleme sekmesinden yüklenir. İlk kurulum paketini `--zip` üretir.
 
 Telefonlardaki uygulama: `sync` ve `auth/me` yanıtlarında sunucu sürümü gelir. Sürüm farklıysa servis çalışanı yenilenir. Yeni çalışan hazır olunca uygulama arka plana alındığında, bir sonraki açılışta ya da sayfa değiştiğinde yenilenir. Açık pencere ya da yazılmış metin varsa yenileme bekler.
 

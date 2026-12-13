@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Lexend;font-weight:600;src:url(a/lexend-latin-600.woff2)}
+@font-face{font-family:Lexend;font-weight:700;src:url(a/lexend-latin-700.woff2)}
+@font-face{font-family:Lexend;font-weight:600;src:url(a/lexend-latin-ext-600.woff2);unicode-range:U+0100-02AF}
+@font-face{font-family:Lexend;font-weight:700;src:url(a/lexend-latin-ext-700.woff2);unicode-range:U+0100-02AF}
+@font-face{font-family:SS3;font-weight:400;src:url(a/source-sans-3-latin-400.woff2)}
+@font-face{font-family:SS3;font-weight:600;src:url(a/source-sans-3-latin-600.woff2)}
+@font-face{font-family:SS3;font-weight:400;src:url(a/source-sans-3-latin-ext-400.woff2);unicode-range:U+0100-02AF}
+@font-face{font-family:SS3;font-weight:600;src:url(a/source-sans-3-latin-ext-600.woff2);unicode-range:U+0100-02AF}
+:root{--ind:#2c286c;--sun:#f3ce4c;--lav:#8279a1;--night:#121027}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ind)}
+body{font-family:SS3,sans-serif;color:#fff;position:relative}
+#bg{position:absolute;inset:0}
+.scene{position:absolute;inset:0;display:none}
+.scene.on{display:block}
+.head{position:absolute;left:84px;right:84px;top:150px}
+.head h1{font:700 88px/1.04 Lexend,sans-serif;letter-spacing:-.025em}
+.head h1 em{font-style:normal;color:var(--sun)}
+.head p{font-size:42px;line-height:1.3;margin-top:22px;color:#e4e1f5;max-width:22ch}
+.num{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--sun);color:var(--ind);font:700 34px Lexend;margin-bottom:26px}
+.phone{position:absolute;left:50%;top:620px;width:620px;height:1334px;margin-left:-310px;border-radius:86px;background:var(--night);padding:22px;box-shadow:0 40px 90px rgb(8 6 30 / .55),inset 0 0 0 3px #3a3670}
+.screen{position:relative;width:576px;height:1246px;border-radius:64px;overflow:hidden;background:#f6f5fb}
+.screen img{position:absolute;left:0;top:0;width:576px;display:block}
+.screen .top{clip-path:inset(0 0 calc(100% - 83px) 0)}
+.screen .bot{clip-path:inset(calc(100% - 95px) 0 0 0)}
+.ring{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:9px solid var(--sun);opacity:0}
+.toastn{position:absolute;left:16px;right:16px;top:-170px;background:#fff;color:#1b1840;border-radius:30px;padding:22px 24px;display:flex;gap:18px;align-items:center;box-shadow:0 18px 40px rgb(10 8 40 / .3)}
+.toastn img{position:static;width:64px;height:64px;border-radius:16px}
+.toastn b{display:block;font:600 22px Lexend}
+.toastn span{font-size:24px;line-height:1.25}
+/* intro */
+#s0 .logo{position:absolute;left:50%;top:620px;width:760px;margin-left:-380px}
+#s0 h1{position:absolute;left:0;right:0;top:900px;text-align:center;font:700 150px/1 Lexend;letter-spacing:-.035em}
+#s0 p{position:absolute;left:120px;right:120px;top:1110px;text-align:center;font-size:50px;line-height:1.3;color:#e4e1f5}
+/* install */
+.inst{position:absolute;left:84px;right:84px;height:430px;border-radius:44px;background:#fff;color:#1b1840;padding:40px 44px}
+.inst h3{font:700 46px Lexend;display:flex;gap:18px;align-items:center}
+.inst h3 i{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:20px;background:var(--ind);color:var(--sun);font:700 34px Lexend;font-style:normal}
+.inst ol{list-style:none;padding:0;margin-top:30px;display:grid;gap:22px}
+.inst li{font-size:40px;line-height:1.2;display:flex;gap:18px;align-items:center}
+.inst li span.k{display:inline-grid;place-items:center;min-width:64px;height:64px;padding:0 14px;border-radius:16px;background:#f1f0f8;font:700 34px Lexend;color:var(--ind)}
+.home{position:absolute;left:50%;top:1500px;width:220px;margin-left:-110px;text-align:center}
+.home img{width:200px;height:200px;border-radius:46px;box-shadow:0 20px 50px rgb(0 0 0 / .4)}
+.home b{display:block;margin-top:16px;font:600 38px Lexend}
+/* outro */
+#s8 h1{position:absolute;left:84px;right:84px;top:300px;font:700 128px/1 Lexend;letter-spacing:-.035em}
+#s8 .url{position:absolute;left:84px;right:84px;top:560px;border-radius:999px;background:var(--sun);color:var(--ind);font:700 62px Lexend;text-align:center;padding:40px 0;letter-spacing:-.02em}
+#s8 .steps{position:absolute;left:84px;right:84px;top:780px;display:grid;gap:30px}
+#s8 .steps div{display:flex;gap:26px;align-items:center;font-size:46px;line-height:1.2}
+#s8 .steps b{display:inline-grid;place-items:center;flex:none;width:78px;height:78px;border-radius:50%;border:4px solid var(--sun);color:var(--sun);font:700 38px Lexend}
+#s8 .foot{position:absolute;left:84px;right:84px;bottom:110px;color:#cfcbe6;font-size:31px;line-height:1.4}
+#s8 .foot .logo2{width:330px;display:block;margin-bottom:30px}
+#s8 .foot small{display:block;margin-top:22px;font-size:29px;color:#ffffffcc}
+#s8 .foot i{display:block;margin-top:14px;font-style:normal;font-size:26px;color:#a9a4cc}
+</style></head><body>
+<svg id="bg" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+
+<div class="scene" id="s0">
+  <img class="logo" src="a/etwinning-logo-dark.png" alt="">
+  <h1>Destek Ağı</h1>
+  <p>Yenimahalle öğretmenlerinin eTwinning yardım masası</p>
+</div>
+
+<div class="scene" id="s1"><div class="head"><div class="num">1</div><h1>Takıldığınız yeri <em>yazın</em></h1><p>Konuyu ve kademeyi seçin, gönderin.</p></div>
+  <div class="phone"><div class="screen"><img src="a/yeni_talep.png" alt=""><div class="ring" style="left:452px;top:1178px"></div></div></div></div>
+
+<div class="scene" id="s2"><div class="head"><div class="num">2</div><h1>Uygun mentor <em>üstlensin</em></h1><p>Yanıt gelince telefonunuza bildirim gelir.</p></div>
+  <div class="phone"><div class="screen"><img class="scroll" src="a/talep_full.png" alt=""><img class="top" src="a/talep.png" alt=""><img class="bot" src="a/talep.png" alt="">
+  <div class="toastn"><img src="a/icon-512.png" alt=""><div><b>Destek Ağı</b><span>Mehmet Demir talebinize yanıt verdi</span></div></div></div></div></div>
+
+<div class="scene" id="s3"><div class="head"><div class="num">3</div><h1>Proje <em>ortağınızı</em> bulun</h1><p>İtalya’dan Polonya’ya okul rehberi.</p></div>
+  <div class="phone"><div class="screen"><img class="scroll" src="a/ortaklar_full.png" alt=""><img class="top" src="a/ortaklar.png" alt=""><img class="bot" src="a/ortaklar.png" alt=""></div></div></div>
+
+<div class="scene" id="s4"><div class="head"><div class="num">4</div><h1>Duyuruları <em>kaçırmayın</em></h1><p>Etkinlikler, toplantılar, atölyeler.</p></div>
+  <div class="phone"><div class="screen"><img src="a/duyurular.png" alt=""></div></div></div>
+
+<div class="scene" id="s5"><div class="head"><div class="num">5</div><h1>Kalite etiketine <em>adım adım</em></h1><p>Projenizi kriterlere göre değerlendirin.</p></div>
+  <div class="phone"><div class="screen"><img src="a/kalite.png" alt=""></div></div></div>
+
+<div class="scene" id="s6"><div class="head"><div class="num">6</div><h1>Web 2.0 araçları, <em>iyi örnekler</em></h1><p>Hangi ürün için hangi araç?</p></div>
+  <div class="phone"><div class="screen"><img src="a/araclar.png" alt=""></div></div></div>
+
+<div class="scene" id="s7"><div class="head"><h1>Telefonunuza <em>ekleyin</em></h1><p>Mağaza yok, indirme yok.</p></div>
+  <div class="inst" id="ia" style="top:560px"><h3><i>A</i>Android · Chrome</h3><ol><li><span class="k">⋮</span>Sağ üstteki menü</li><li><span class="k">＋</span>“Uygulamayı yükle”</li></ol></div>
+  <div class="inst" id="ib" style="top:1020px"><h3><i>i</i>iPhone · Safari</h3><ol><li><span class="k">⇧</span>Alttaki “Paylaş”</li><li><span class="k">＋</span>“Ana Ekrana Ekle”</li></ol></div>
+  <div class="home"><img src="a/icon-512.png" alt=""><b>Destek Ağı</b></div></div>
+
+<div class="scene" id="s8"><h1>Hemen <span style="color:var(--sun)">katılın</span></h1>
+  <div class="url">etwinning.temasal.com</div>
+  <div class="steps"><div><b>1</b>“Kayıt olun”a dokunun</div><div><b>2</b>Onaylanınca giriş yapın</div><div><b>3</b>İlk talebinizi yazın</div></div>
+  <div class="foot"><img class="logo2" src="a/etwinning-logo-dark.png" alt="">eTwinning, Avrupa Komisyonu’nun Erasmus+ programı kapsamındaki bir girişimidir. Bu uygulama Yenimahalle İlçe MEM AR-GE ekibinin destek ağıdır; resmî eTwinning platformu değildir.<small>eTwinning Destek Ağı · Tasarım: Emre Şişman</small><i>Videodaki ekranlarda örnek bilgiler kullanılmıştır.</i></div></div>
+
+<script>
+const DUR=[4,6,6,5.5,5,5,5,6.5,7.5];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=(x)=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const inout=(x)=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const prog=(t,a,b)=>ease((t-a)/(b-a));
+// arka plan: lavanta yay + logodaki gibi sarı yıldızlar
+function star(cx,cy,R,rot){let p=[];for(let i=0;i<10;i++){const a=Math.PI/5*i+rot*Math.PI/180-Math.PI/2,r=i%2?R*.5:R;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return p.join(' ')}
+const STARS={
+  phone:[[120,840,30,-18],[70,1040,15,10],[175,1260,11,0],[960,900,24,12],[1010,1120,14,-8],[930,1330,10,4]],
+  intro:[[920,200,34,-18],[1010,380,18,10],[820,110,12,0],[150,1720,26,-30],[60,1560,14,8],[960,1760,22,12]],
+  inst:[[960,420,24,-18],[1020,300,13,10],[130,1700,24,-30],[60,1560,13,8],[960,1760,22,12]],
+  outro:[[930,150,30,-18],[1010,300,16,10],[810,90,11,0]]};
+const SKIND=['intro','phone','phone','phone','phone','phone','phone','inst','outro'];
+function bg(T,i){
+  const s=STARS[SKIND[i]].map(([x,y,r,rot],i)=>{const tw=.55+.35*Math.sin(T*1.3+i*1.7);const dy=Math.sin(T*.5+i)*6;return `<polygon points="${star(x,y+dy,r,rot+T*6*(i%2?1:-1))}" fill="#f3ce4c" stroke="#f3ce4c" stroke-width="${r*.18}" stroke-linejoin="round" opacity="${tw.toFixed(2)}"/>`}).join('');
+  $('#bg').innerHTML=`<rect width="1080" height="1920" fill="#2c286c"/><circle cx="1180" cy="2050" r="760" fill="none" stroke="#8279a1" stroke-width="70" opacity=".22"/><circle cx="-120" cy="-140" r="420" fill="none" stroke="#8279a1" stroke-width="44" opacity=".16"/>${s}`;
+}
+function fadeIO(t,d){return Math.min(prog(t,0,.45),1-clamp((t-(d-.45))/.45))}
+function headAnim(sc,t,d){
+  const h=$('.head',sc); if(!h) return;
+  const a=prog(t,.05,.7), out=clamp((t-(d-.45))/.45);
+  h.style.opacity=Math.min(a,1-out); h.style.transform=`translateY(${(1-a)*40 - out*20}px)`;
+}
+function phoneAnim(sc,t,d){
+  const ph=$('.phone',sc); if(!ph) return;
+  const a=prog(t,.25,1.15), out=clamp((t-(d-.45))/.45);
+  ph.style.transform=`translateY(${(1-a)*700 + inout(out)*60}px) rotate(${(1-a)*4}deg)`; ph.style.opacity=Math.min(1,a*1.5)*(1-out);
+}
+function frame(i,t,T){
+  bg(T,i);
+  $$('.scene').forEach((s,k)=>s.classList.toggle('on',k===i));
+  const sc=$('#s'+i), d=DUR[i];
+  if(i===0){
+    const l=$('.logo',sc), h=$('h1',sc), p=$('p',sc), out=clamp((t-(d-.45))/.45);
+    const a1=prog(t,.1,1), a2=prog(t,.6,1.5), a3=prog(t,1.1,2);
+    l.style.opacity=a1*(1-out); l.style.transform=`translateY(${(1-a1)*-40}px) scale(${.92+.08*a1})`;
+    h.style.opacity=a2*(1-out); h.style.transform=`translateY(${(1-a2)*50}px)`;
+    p.style.opacity=a3*(1-out); p.style.transform=`translateY(${(1-a3)*30}px)`;
+    return;
+  }
+  headAnim(sc,t,d); phoneAnim(sc,t,d);
+  if(i===1){ const r=$('.ring',sc); const k=clamp((t-2.6)/1.1); const k2=clamp((t-3.7)/1.1);
+    r.style.opacity=(t>2.6&&t<d-.4)? (1-k*.2):0; r.style.transform=`scale(${.6+.5*ease(k)+.12*Math.sin(Math.max(0,t-3.7)*5)})`; }
+  if(i===2){ const im=$('.scroll',sc); const s=inout((t-1.8)/2.6); im.style.transform=`translateY(${-s*482*576/780}px)`;
+    const n=$('.toastn',sc); const a=prog(t,3.4,4.0), b=clamp((t-5.3)/.4); n.style.transform=`translateY(${a*200 - b*200}px)`; }
+  if(i===3){ const im=$('.scroll',sc); const s=inout((t-1.6)/3); im.style.transform=`translateY(${-s*700*576/780}px)`; }
+  if(i===7){
+    const out=clamp((t-(d-.45))/.45);
+    [['#ia',.5],['#ib',1.2]].forEach(([s,st])=>{const e=$(s,sc),a=prog(t,st,st+.7);e.style.opacity=a*(1-out);e.style.transform=`translateX(${(1-a)*(s==='#ia'?-120:120)}px)`});
+    const hm=$('.home',sc),a=prog(t,2.6,3.2); const pop=a<1? .4+.7*a : 1+.06*Math.sin((t-3.2)*6)*Math.exp(-(t-3.2)*2);
+    hm.style.opacity=a*(1-out); hm.style.transform=`scale(${pop})`;
+  }
+  if(i===8){
+    const parts=[['h1',.1],['.url',.6],['.steps div:nth-child(1)',1.1],['.steps div:nth-child(2)',1.4],['.steps div:nth-child(3)',1.7],['.foot',2.3]];
+    parts.forEach(([s,st])=>{const e=$(s,sc),a=prog(t,st,st+.6);e.style.opacity=a;e.style.transform=`translateY(${(1-a)*36}px)`});
+    const u=$('.url',sc); const pulse=t>2.2? 1+.025*Math.sin((t-2.2)*4):1; u.style.transform+=` scale(${pulse})`;
+  }
+}
+window.DUR=DUR; window.frame=frame;
+document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>

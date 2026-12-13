@@ -4,7 +4,9 @@
 Kullanım (depo kökünden):
   python3 tools/release.py                      # denetim + www/app/release.json
   python3 tools/release.py --ref <commit-sha>   # + release/latest.json (sunucuların okuduğu dosya)
-  python3 tools/release.py --paket              # + dist/etd-<sürüm>.guncelleme (elle yükleme paketi)
+  python3 tools/release.py --paket              # + dist/etd-<sürüm>.guncelleme (elle yükleme paketi, tüm dosyalar)
+  python3 tools/release.py --paket --fark v1    # yalnızca v1 (commit/etiket ya da release.json yolu) sonrası değişen dosyalar;
+                                                # sunucuların çoğunda yükleme sınırı 2 MB olduğundan elle yüklemede bunu kullanın
   python3 tools/release.py --zip                # + dist/etwinning-destek-agi-<sürüm>.zip (ilk kurulum paketi)
 
 Sürüm numarası www/app/version.php dosyasından okunur. Sürüm notları release/notlar/<sürüm>.txt
@@ -85,6 +87,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ref', help='www/ klasörünün bulunduğu commit (latest.json için)')
     ap.add_argument('--paket', action='store_true')
+    ap.add_argument('--fark', help='Yalnızca bu sürümden farklı dosyaları pakete koy: kurulu sürümün release.json dosyası ya da git commit/etiketi')
     ap.add_argument('--zip', action='store_true')
     ap.add_argument('--base', help='Dosya adresi (yalnızca yerel deneme)')
     a = ap.parse_args()
@@ -123,7 +126,18 @@ def main():
     if a.paket or a.zip:
         os.makedirs(dist, exist_ok=True)
     if a.paket:
-        content = {p: base64.b64encode(open(os.path.join(WWW, p), 'rb').read()).decode() for p in fs}
+        old = {}
+        if a.fark:
+            if os.path.isfile(a.fark):
+                old = json.load(open(a.fark, encoding='utf-8')).get('files', {})
+            else:
+                r = subprocess.run(['git', '-C', ROOT, 'show', f'{a.fark}:www/app/release.json'], capture_output=True, text=True)
+                if r.returncode != 0:
+                    die(f'--fark okunamadı: {a.fark}')
+                old = json.loads(r.stdout).get('files', {})
+        content = {p: base64.b64encode(open(os.path.join(WWW, p), 'rb').read()).decode() for p, h in fs.items() if old.get(p) != h}
+        if a.fark:
+            print(f'Fark paketi: {len(content)} dosya ({a.fark} sürümünden farklı olanlar)')
         bundle = {'app': 'etd', 'version': ver, 'date': date, 'notes': notes, 'min_php': MIN_PHP, 'files': fs, 'content': content}
         out = os.path.join(dist, f'etd-{ver}.guncelleme')
         with open(out, 'wb') as f:

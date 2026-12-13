@@ -19,6 +19,7 @@ function site_public(): array
         'emailVerify' => (bool) setting('email_verify', false),
         'privacy' => (string) setting('privacy_text', ''),
         'contact' => (string) setting('contact_email', ''),
+        'credit' => (string) setting('credit', ''),
         'logos' => function_exists('available_logos') ? available_logos() : [],
         'programs' => $progs,
         'version' => ETD_VERSION,

@@ -364,7 +364,7 @@
       const n = x.count ? x.count() : 0;
       const sep = x.bottom && i > 0 && !mods[i - 1].bottom ? '<div class="sep"></div>' : '';
       return `${sep}<a href="${E.link(x.id)}"${x.id === mid ? ' aria-current="page"' : ''}>${icon(x.icon)}<span>${esc(x.title)}</span>${n ? `<span class="cnt">${n}</span>` : ''}</a>`;
-    }).join('') + `<div class="rail-foot">${c.logoNote ? `<p>${esc(c.logoNote)}</p>` : ''}<span>${esc((S.site && S.site.name) || '')} · v${esc(S.boot.version || '')}</span></div>`;
+    }).join('') + `<div class="rail-foot">${c.logoNote ? `<p>${esc(c.logoNote)}</p>` : ''}<span>${esc((S.site && S.site.name) || '')} · v${esc(S.boot.version || '')}${S.site && S.site.credit ? ' · ' + esc(S.site.credit) : ''}</span><a href="tanitim">Tanıtımı izleyin</a></div>`;
 
     // Alt sekmeler (telefon)
     const tabs = tabsFor(mods);

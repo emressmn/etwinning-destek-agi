@@ -1,0 +1,3 @@
+Yeni tanıtım sayfası: etwinning.temasal.com/tanitim adresinde video, bölümler ve telefona kurulum anlatımı.
+Giriş ekranına ve menüye "Tanıtımı izleyin" bağlantısı eklendi.
+Açıklama notu "Yenimahalle İlçe MEM AR-GE ekibi" olarak güncellendi; alt bilgiye tasarım satırı eklendi (Site ayarları'ndan değiştirilebilir).

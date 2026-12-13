@@ -120,6 +120,7 @@ button{font:inherit;color:inherit}
   .rail .sep{height:1px;background:var(--line);margin:10px 6px}
   .rail .rail-foot{margin-top:auto;padding:14px 8px 0;font-size:12.5px;line-height:1.45;color:var(--mut)}
   .rail .rail-foot p{margin:0 0 8px}
+  .rail .rail-foot a{display:block;margin-top:8px;padding:0;min-height:0;font-size:13px;color:var(--brand);font-weight:600}
   .tabbar{display:none}
   .view{padding-bottom:56px;padding-top:28px}
   .only-phone{display:none!important}
@@ -403,8 +404,11 @@ pre.code{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:1
 .auth-card h2{font-size:25px;margin-bottom:4px}
 .auth-card .sub{color:var(--mut);margin-bottom:18px}
 .auth-alt{margin-top:18px;text-align:center;color:var(--mut)}
+.hero-tour{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.hero-tour svg{width:18px;height:18px}
+.hero-note span,.auth-note span{display:block;margin-top:6px}
 .auth-note{max-width:440px;margin-top:26px;font-size:12.5px;line-height:1.45;color:var(--mut);text-align:center}
-@media (max-width:899px){.auth-hero ul{display:none}.auth-hero{padding-bottom:24px}.auth-hero svg.bg{width:min(58%,240px);opacity:.7}}
+@media (max-width:899px){.auth-hero ul{display:none}.auth-hero{padding-bottom:24px}.auth-hero svg.bg{top:calc(var(--safe-t) + 4px);bottom:auto;width:150px;opacity:.8}}
 @media (min-width:900px){
   .auth{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
   .auth-hero{padding:56px 64px;display:flex;flex-direction:column;justify-content:center}

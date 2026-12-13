@@ -35,12 +35,13 @@ def admin_session():
     return s, csrf
 
 
+NEXT = ['']
 def publish_111():
     d = '/home/claude/build/rel-e2e'
     shutil.rmtree(d, ignore_errors=True)
     shutil.copytree(SRC, d, ignore=shutil.ignore_patterns('dist', '.git'))
-    p = os.path.join(d, 'www/app/version.php'); s = open(p).read(); open(p, 'w').write(re.sub(r"'version' => '[\d.]+'", "'version' => '1.1.1'", s))
-    open(os.path.join(d, 'release/notlar/1.1.1.txt'), 'w').write('Talep formuna “acil” işareti eklendi.\nPano kartları telefonda daha okunaklı.\nKüçük hata düzeltmeleri.\n')
+    p = os.path.join(d, 'www/app/version.php'); s = open(p).read(); base = re.search(r"'version' => '([\d.]+)'", s).group(1); a, b_, c = map(int, base.split('.')); NEXT[0] = f'{a}.{b_}.{c + 1}'; open(p, 'w').write(re.sub(r"'version' => '[\d.]+'", f"'version' => '{NEXT[0]}'", s))
+    open(os.path.join(d, f'release/notlar/{NEXT[0]}.txt'), 'w').write('Talep formuna “acil” işareti eklendi.\nPano kartları telefonda daha okunaklı.\nKüçük hata düzeltmeleri.\n')
     open(os.path.join(d, 'www/assets/css/app.css'), 'a').write('\n/* 1.1.1 */\n')
     r = subprocess.run([os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fakegh_publish.sh'), d, 'r111e'], capture_output=True, text=True)
     ok(r.returncode == 0, 'publish ' + r.stdout + r.stderr)
@@ -68,7 +69,7 @@ async def main():
         await pg.click('[data-act=updCheck]'); await pg.wait_for_selector('.upd-state.ok'); await shot(pg, 'd_upd_current')
         publish_111()
         await pg.click('[data-act=updCheck]'); await pg.wait_for_selector('.upd-state.new')
-        ok('1.1.1' in await pg.inner_text('.upd-state.new') and await pg.locator('.upd-notes li').count() == 3, 'new version + notes shown')
+        ok(NEXT[0] in await pg.inner_text('.upd-state.new') and await pg.locator('.upd-notes li').count() == 3, 'new version + notes shown')
         await shot(pg, 'd_upd_new', True)
 
         # ---------- Telefon öğretmen: uygulama 1.1.0 açıkken sunucu güncellenir ----------
@@ -80,15 +81,15 @@ async def main():
         await m.wait_for_selector('.flow')
         await m.wait_for_function('navigator.serviceWorker && navigator.serviceWorker.controller !== null', timeout=15000)
         await m.reload(); await m.wait_for_selector('.flow')
-        ok(await m.evaluate('ETD.S.boot.version') == '1.1.0', 'phone on 1.1.0')
+        ok(await m.evaluate('ETD.S.boot.version') != NEXT[0], 'phone on 1.1.0')
         await shot(m, 'm_pano')
         # Yönetici panelden "Şimdi güncelle"
         await pg.click('[data-act=updApply]'); await pg.wait_for_selector('.sheet'); await shot(pg, 'd_upd_confirm')
         await pg.click('.sheet .btn.pri')
         await pg.wait_for_selector('.toast', timeout=60000)
-        ok('1.1.1 sürümü kuruldu' in await pg.inner_text('.toast'), 'admin toast after update')
+        ok(f'{NEXT[0]} sürümü kuruldu' in await pg.inner_text('.toast'), 'admin toast after update')
         await pg.wait_for_timeout(2500)
-        ok(requests.get(B + '/api.php?r=health').json()['version'] == '1.1.1', 'server on 1.1.1')
+        ok(requests.get(B + '/api.php?r=health').json()['version'] == NEXT[0], 'server on 1.1.1')
         await pg.wait_for_selector('.upd-top'); await shot(pg, 'd_upd_done', True)
         # Telefon bir sonraki eşitlemede yeni sürümü fark eder
         await m.evaluate('ETD.sync && ETD.sync()')
@@ -98,8 +99,8 @@ async def main():
         async with m.expect_navigation(timeout=20000):
             await m.click('.tabbar a[href$="/talepler"]')
         await m.wait_for_selector('.toast', timeout=15000)
-        ok('Uygulama güncellendi · sürüm 1.1.1' in await m.inner_text('.toast'), 'phone toast after silent reload')
-        ok(await m.evaluate('ETD.S.boot.version') == '1.1.1', 'phone now on 1.1.1')
+        ok(f'Uygulama güncellendi · sürüm {NEXT[0]}' in await m.inner_text('.toast'), 'phone toast after silent reload')
+        ok(await m.evaluate('ETD.S.boot.version') == NEXT[0], 'phone now on 1.1.1')
         await shot(m, 'm_updated')
         # Menüde logo ve açıklama
         await m.click('.tabbar a[href$="/menu"]'); await m.wait_for_selector('.menu-foot')

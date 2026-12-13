@@ -17,7 +17,7 @@ return [
         'colors' => ['brand' => '#2c286c', 'accent' => '#f3ce4c'],
         'logo' => 'etwinning',
         'logoTitle' => 'Destek Ağı',
-        'logoNote' => 'eTwinning, Avrupa Komisyonu’nun Erasmus+ programı kapsamındaki bir girişimidir. Bu uygulama Yenimahalle İlçe MEM eTwinning ekibinin destek ağıdır; resmî eTwinning platformu değildir.',
+        'logoNote' => 'eTwinning, Avrupa Komisyonu’nun Erasmus+ programı kapsamındaki bir girişimidir. Bu uygulama Yenimahalle İlçe MEM AR-GE ekibinin destek ağıdır; resmî eTwinning platformu değildir.',
         'levels' => [
             ['id' => 'anaokulu', 'name' => 'Anaokulu', 'g' => 1],
             ['id' => 'ilkokul', 'name' => 'İlkokul', 'g' => 1],

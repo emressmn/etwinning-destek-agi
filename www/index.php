@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 require __DIR__ . '/app/bootstrap.php';
 
+// Herkese açık tanıtım sayfası: /tanitim
+if (rtrim((string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH), '/') === '/tanitim') {
+    require __DIR__ . '/tanitim.php';
+    exit;
+}
+
 if (!etd_installed()) {
     if (is_file(__DIR__ . '/kurulum.php')) {
         header('Location: kurulum.php', true, 302);

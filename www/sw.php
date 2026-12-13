@@ -69,6 +69,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   // API ve kurulum her zaman ağdan
   if (url.pathname.endsWith('/api.php') || url.pathname.endsWith('/kurulum.php') || url.pathname.endsWith('/sw.php')) return;
+  // Tanıtım sayfası ve video her zaman ağdan (video parça parça iner, önbelleğe alınmaz)
+  if (/\/tanitim(\.php)?\/?$/.test(url.pathname) || url.pathname.endsWith('.mp4')) return;
 
   // Sayfa açılışı: önce ağ, olmazsa önbellekteki kabuk
   if (req.mode === 'navigate') {
@@ -76,7 +78,8 @@ self.addEventListener('fetch', (event) => {
       try {
         const pre = event.preloadResponse ? await event.preloadResponse : null;
         const res = pre || await fetch(req);
-        if (res && res.ok) {
+        const scope = new URL(self.registration.scope).pathname;
+        if (res && res.ok && (url.pathname === scope || url.pathname.endsWith('/index.php'))) {
           const copy = res.clone();
           caches.open(SHELL).then((c) => c.put('./', copy));
         }
