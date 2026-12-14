@@ -90,7 +90,8 @@ body{background:var(--bg)}
 .inst ol{margin:14px 0 0;padding-left:22px;display:grid;gap:8px;font-size:17px}
 .t-band{background:var(--bar);color:#fff;padding:48px 0;text-align:center}
 .t-band h2{color:#fff;font-size:clamp(28px,4.4vw,44px)}
-.t-band .url{display:inline-block;margin-top:16px;background:var(--accent);color:var(--accent-ink);font:700 clamp(20px,3.4vw,30px) Lexend,sans-serif;padding:14px 28px;border-radius:999px;text-decoration:none;overflow-wrap:anywhere}
+.t-band .t-cta{justify-content:center;margin-top:20px}
+.t-band .t-cta .sun{min-height:58px;padding:0 34px;font-size:19px}
 .t-foot{padding:36px 0 calc(40px + var(--safe-b));color:var(--mut);font-size:14px;line-height:1.55}
 .t-foot .wrap{display:grid;gap:10px;justify-items:start}
 .t-foot img{height:38px;width:auto}
@@ -139,8 +140,9 @@ body{background:var(--bg)}
   </section>
 
   <section class="t-band">
-    <div class="wrap"><h2>Hemen katılın</h2><a class="url" href="./#/kayit"><?= $h(preg_replace('~^https?://~', '', base_url())) ?></a>
-      <p style="margin-top:14px;opacity:.85">“Kayıt olun”a dokunun · onaylanınca giriş yapın · ilk talebinizi yazın</p></div>
+    <div class="wrap"><h2>Hemen katılın</h2>
+      <div class="t-cta"><a class="btn sun" href="./#/kayit">Kayıt olun</a><a class="btn ghost-w" href="./#/giris">Giriş yapın</a></div>
+      <p style="margin-top:16px;opacity:.85">“Kayıt olun”a dokunun · onaylanınca giriş yapın · ilk talebinizi yazın</p></div>
   </section>
 </main>
 

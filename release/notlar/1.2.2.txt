@@ -1,0 +1,2 @@
+Giriş ekranındaki eTwinning logosu geniş ekranlarda yana uzayıp bozuluyordu; artık oranı korunuyor.
+Tanıtım sayfasında ve videonun kapanışında site adresi öne çıkarılmıyor; yerine "Kayıt olun" düğmesi var.

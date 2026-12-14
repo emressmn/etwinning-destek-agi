@@ -47,8 +47,11 @@ body{font-family:SS3,sans-serif;color:#fff;position:relative}
 .home b{display:block;margin-top:16px;font:600 38px Lexend}
 /* outro */
 #s8 h1{position:absolute;left:84px;right:84px;top:300px;font:700 128px/1 Lexend;letter-spacing:-.035em}
-#s8 .url{position:absolute;left:84px;right:84px;top:560px;border-radius:999px;background:var(--sun);color:var(--ind);font:700 62px Lexend;text-align:center;padding:40px 0;letter-spacing:-.02em}
-#s8 .steps{position:absolute;left:84px;right:84px;top:780px;display:grid;gap:30px}
+#s8 .lock{position:absolute;left:84px;right:84px;top:500px;border-radius:48px;background:rgb(255 255 255 / .07);border:3px solid rgb(255 255 255 / .16);padding:52px 56px 48px}
+#s8 .lock img{display:block;width:600px}
+#s8 .lock b{display:block;margin-top:22px;font:700 104px/1 Lexend;letter-spacing:-.035em}
+#s8 .lock span{display:inline-block;margin-top:30px;background:var(--sun);color:var(--ind);font:700 44px Lexend;border-radius:999px;padding:20px 44px}
+#s8 .steps{position:absolute;left:84px;right:84px;top:1110px;display:grid;gap:30px}
 #s8 .steps div{display:flex;gap:26px;align-items:center;font-size:46px;line-height:1.2}
 #s8 .steps b{display:inline-grid;place-items:center;flex:none;width:78px;height:78px;border-radius:50%;border:4px solid var(--sun);color:var(--sun);font:700 38px Lexend}
 #s8 .foot{position:absolute;left:84px;right:84px;bottom:110px;color:#cfcbe6;font-size:31px;line-height:1.4}
@@ -89,9 +92,9 @@ body{font-family:SS3,sans-serif;color:#fff;position:relative}
   <div class="home"><img src="a/icon-512.png" alt=""><b>Destek Ağı</b></div></div>
 
 <div class="scene" id="s8"><h1>Hemen <span style="color:var(--sun)">katılın</span></h1>
-  <div class="url">etwinning.temasal.com</div>
-  <div class="steps"><div><b>1</b>“Kayıt olun”a dokunun</div><div><b>2</b>Onaylanınca giriş yapın</div><div><b>3</b>İlk talebinizi yazın</div></div>
-  <div class="foot"><img class="logo2" src="a/etwinning-logo-dark.png" alt="">eTwinning, Avrupa Komisyonu’nun Erasmus+ programı kapsamındaki bir girişimidir. Bu uygulama Yenimahalle İlçe MEM AR-GE ekibinin destek ağıdır; resmî eTwinning platformu değildir.<small>eTwinning Destek Ağı · Tasarım: Emre Şişman</small><i>Videodaki ekranlarda örnek bilgiler kullanılmıştır.</i></div></div>
+  <div class="lock"><img src="a/etwinning-logo-dark.png" alt=""><b>Destek Ağı</b><span>Kayıt olun</span></div>
+  <div class="steps"><div><b>1</b>Bağlantıyı açıp kayıt olun</div><div><b>2</b>Onaylanınca giriş yapın</div><div><b>3</b>İlk talebinizi yazın</div></div>
+  <div class="foot">eTwinning, Avrupa Komisyonu’nun Erasmus+ programı kapsamındaki bir girişimidir. Bu uygulama Yenimahalle İlçe MEM AR-GE ekibinin destek ağıdır; resmî eTwinning platformu değildir.<small>eTwinning Destek Ağı · Tasarım: Emre Şişman</small><i>etwinning.temasal.com · Videodaki ekranlarda örnek bilgiler kullanılmıştır.</i></div></div>
 
 <script>
 const DUR=[4,6,6,5.5,5,5,5,6.5,7.5];
@@ -148,9 +151,9 @@ function frame(i,t,T){
     hm.style.opacity=a*(1-out); hm.style.transform=`scale(${pop})`;
   }
   if(i===8){
-    const parts=[['h1',.1],['.url',.6],['.steps div:nth-child(1)',1.1],['.steps div:nth-child(2)',1.4],['.steps div:nth-child(3)',1.7],['.foot',2.3]];
+    const parts=[['h1',.1],['.lock',.6],['.steps div:nth-child(1)',1.2],['.steps div:nth-child(2)',1.5],['.steps div:nth-child(3)',1.8],['.foot',2.4]];
     parts.forEach(([s,st])=>{const e=$(s,sc),a=prog(t,st,st+.6);e.style.opacity=a;e.style.transform=`translateY(${(1-a)*36}px)`});
-    const u=$('.url',sc); const pulse=t>2.2? 1+.025*Math.sin((t-2.2)*4):1; u.style.transform+=` scale(${pulse})`;
+    const u=$('.lock span',sc); const pulse=t>2.2? 1+.035*Math.sin((t-2.2)*4):1; u.style.transform=`scale(${pulse})`;
   }
 }
 window.DUR=DUR; window.frame=frame;

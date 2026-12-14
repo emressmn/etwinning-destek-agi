@@ -392,7 +392,7 @@ pre.code{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:1
 .auth-hero{background:var(--bar);color:#fff;padding:calc(var(--safe-t) + 30px) var(--gut) 30px;position:relative;overflow:hidden;isolation:isolate}
 .auth-hero svg.bg{position:absolute;right:0;bottom:0;width:min(78%,360px);height:auto;z-index:-1}
 .auth-hero .mark{width:64px;height:48px}
-.hero-logo{display:block;height:44px;width:auto}
+.hero-logo{display:block;height:44px;width:auto;max-width:100%;align-self:flex-start;object-fit:contain}
 .auth-hero h1{color:#fff;margin-top:18px;font-size:clamp(30px,5vw,48px);max-width:14ch}
 .auth-hero p{opacity:.9;max-width:40ch;font-size:17px}
 .auth-hero ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:11px;max-width:40ch}
