@@ -12,5 +12,5 @@ return [
     'admin_email' => 'erasmusprojectankara@gmail.com',
     'contact_email' => 'erasmusprojectankara@gmail.com',
     // Alt bilgideki tasarım satırı
-    'credit' => 'Tasarım: Emre Şişman',
+    'credit' => 'Designed by Emre Şişman',
 ];

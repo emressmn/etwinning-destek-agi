@@ -282,7 +282,7 @@
           <button data-act="logout">${icon('logout')}<span>Çıkış yap</span></button>
         </div></div>
         <div class="menu-foot">${E.logoImg(E.cfg(), 'menu-logo', 'light')}${E.cfg().logoNote ? `<p>${esc(E.cfg().logoNote)}</p>` : ''}
-        <p>${esc((S.site && S.site.name) || '')} · ${esc(p ? p.name : '')} · v${esc(S.boot.version || '')}${S.site && S.site.credit ? ' · ' + esc(S.site.credit) : ''}${S.lastSync ? ` · Son eşitleme ${E.ago(S.lastSync)}` : ''}</p></div>`;
+        <p>${esc((S.site && S.site.name) || '')} · ${esc(p ? p.name : '')} · v${esc(S.boot.version || '')}${S.lastSync ? ` · Son eşitleme ${E.ago(S.lastSync)}` : ''}</p>${S.site && S.site.credit ? `<span class="credit">${esc(S.site.credit)}</span>` : ''}</div>`;
     },
   });
 

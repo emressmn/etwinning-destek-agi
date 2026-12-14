@@ -139,7 +139,7 @@
         <div class="cols" style="margin-top:0;gap:0 16px"><label class="f">Site adı<input name="s-name" value="${esc(s.site_name)}" required></label><label class="f">Site adresi<input name="s-url" value="${esc(s.site_url)}"></label></div>
         <label class="f">Yeni kayıtlar<select name="s-reg">${E.opts([{ id: 'approval', name: 'Yönetici onayıyla açılır (önerilen)' }, { id: 'open', name: 'Hemen açılır' }], s.registration)}</select></label>
         <label class="f">İletişim ve kurtarma e-postası <small>Kayıt ekranında, aydınlatma metninde ve şifre yardımında gösterilir</small><input name="s-contact" type="email" value="${esc(s.contact_email || '')}"></label>
-        <label class="f">Alt bilgi <small>Menünün ve giriş ekranının altında görünür; ör. “Tasarım: Ad Soyad”</small><input name="s-credit" value="${esc(s.credit || '')}" maxlength="120"></label>
+        <label class="f">Alt bilgi <small>Menünün ve giriş ekranının altında görünür; ör. “Designed by Ad Soyad”</small><input name="s-credit" value="${esc(s.credit || '')}" maxlength="120"></label>
         <label class="check f"><input type="checkbox" name="s-verify"${s.email_verify ? ' checked' : ''}> <span>Kayıtta e-posta doğrulaması iste <small class="muted">(e-posta gönderimi çalışıyorsa açın)</small></span></label>
       </div></section>
       <section class="card"><h2>E-posta gönderimi</h2><p class="muted small">Şifre sıfırlama, kayıt onayı ve bildirim e-postaları için.</p>
@@ -242,7 +242,7 @@
       if (!tabs.some(([id]) => id === A.tab)) A.tab = 'uyeler';
       const body = { uyeler: membersTab, program: programTab, bolumler: sectionsTab, site: siteTab, guncelleme: updateTab, programlar: programsTab, kayitlar: auditTab }[A.tab] || membersTab;
       return `${E.pageHead('Yönetim', `${E.programName()} programının ayarları ve üyeleri.`)}
-        <div class="tabs" role="tablist">${tabs.map(([id, l]) => `<button role="tab" aria-selected="${A.tab === id}" data-act="admTab" data-tab="${id}">${esc(l)}</button>`).join('')}</div>${body()}`;
+        <div class="tabs" role="tablist">${tabs.map(([id, l]) => `<button role="tab" aria-selected="${A.tab === id}" data-act="admTab" data-tab="${id}">${esc(l)}</button>`).join('')}</div>${body()}${S.site && S.site.credit ? `<p class="credit adm-credit">${esc(S.site.credit)}</p>` : ''}`;
     },
     actions: {
       admTab: (el) => { A.tab = el.dataset.tab; A.err = null; try { sessionStorage.setItem('etd_adm_tab', A.tab); } catch (e) { /* yok */ } loadTab(); E.render(); },

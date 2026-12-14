@@ -1,0 +1,2 @@
+Açılan pencereler (okul ekleme, talep oluşturma vb.) koyu temada bir tık daha açık; arka plandan ayrılıyor.
+Alt bilgideki tasarım satırı "Designed by Emre Şişman" olarak küçük ve sade gösteriliyor; Yönetim sayfasının altında da yer alıyor.

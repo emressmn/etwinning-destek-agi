@@ -150,7 +150,8 @@ body{background:var(--bg)}
   <div class="wrap">
     <?php if ($logo): ?><picture><source srcset="assets/brand/<?= $h($logo) ?>-logo-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/brand/<?= $h($logo) ?>-logo.png" alt="<?= $h($c['short'] ?? 'eTwinning') ?>"></picture><?php endif; ?>
     <?php if ($note !== ''): ?><p><?= $h($note) ?></p><?php endif; ?>
-    <p><?= $h($site) ?> · v<?= $h(ETD_VERSION) ?><?= $credit !== '' ? ' · ' . $h($credit) : '' ?><?= $contact !== '' ? ' · ' . $h($contact) : '' ?></p>
+    <p><?= $h($site) ?> · v<?= $h(ETD_VERSION) ?><?= $contact !== '' ? ' · ' . $h($contact) : '' ?></p>
+    <?php if ($credit !== ''): ?><p style="font-size:11px;opacity:.6"><?= $h($credit) ?></p><?php endif; ?>
     <p>Ekranlardaki bilgiler örnektir.</p>
   </div>
 </footer>

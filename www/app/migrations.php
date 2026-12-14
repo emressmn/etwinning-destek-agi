@@ -46,7 +46,13 @@ return [
             }
         }
         if (setting('credit') === null) {
-            setting_set('credit', 'Tasarım: Emre Şişman');
+            setting_set('credit', 'Designed by Emre Şişman');
+        }
+    },
+    '1.2.4' => function (): void {
+        // Tasarım satırı İngilizce kısa biçime geçer (yönetici değiştirmediyse)
+        if ((string) setting('credit', '') === 'Tasarım: Emre Şişman') {
+            setting_set('credit', 'Designed by Emre Şişman');
         }
     },
 ];
