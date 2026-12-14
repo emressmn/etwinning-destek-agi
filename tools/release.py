@@ -22,7 +22,9 @@ MIN_PHP = '8.1'
 # PHP 8.2 ve sonrası özellikler: sunucu 8.1 olduğu için kullanılmamalı
 PHP82 = [r'\breadonly\s+class\b', r'\bjson_validate\s*\(', r'\bmb_str_pad\s*\(', r'\bstr_increment\s*\(', r'#\[\\?Override\]',
          r'#\[\\?SensitiveParameter\]', r'\bRandom\\Randomizer\b', r'\bconst\s+(string|int|bool|array|float)\s+[A-Z_]+\s*=',
-         r'\bmb_trim\s*\(', r'\barray_find\s*\(', r'\bnew\s+\w+\([^)]*\)->']
+         r'\bmb_trim\s*\(', r'\barray_find\s*\(', r'\bnew\s+\w+\([^)]*\)->', r'\bCURLOPT_XFERINFOFUNCTION\b',
+         r'\bCURLINFO_EFFECTIVE_METHOD\b', r'\bini_parse_quantity\s*\(', r'\bmemory_reset_peak_usage\s*\(', r'\bcurl_upkeep\s*\(',
+         r'\bopenssl_cipher_key_length\s*\(', r'\bmysqli_execute_query\s*\(', r'\bjson_validate\s*\(', r'\bstr_increment\s*\(']
 
 
 def die(msg):
@@ -53,7 +55,7 @@ def files():
 
 
 def check(fs):
-    php = shutil.which('php')
+    php = shutil.which('php81') or shutil.which('php')  # sunucuyla aynı PHP 8.1 varsa onu kullan
     bad = []
     for p in fs:
         if not p.endswith('.php'):

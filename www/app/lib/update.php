@@ -108,8 +108,9 @@ function update_curl_opts(string $url, int $timeout, int $max): array
         CURLOPT_PROTOCOLS => CURLPROTO_HTTPS | CURLPROTO_HTTP,
         CURLOPT_SSL_VERIFYPEER => true,
         CURLOPT_SSL_VERIFYHOST => 2,
+        // PHP 8.1 uyumlu ilerleme denetimi (yeni XFERINFO seçeneği yalnızca PHP 8.2 ve sonrasında var)
         CURLOPT_NOPROGRESS => false,
-        CURLOPT_XFERINFOFUNCTION => static fn ($c, $dlTotal, $dl) => ($dlTotal > $max || $dl > $max) ? 1 : 0,
+        CURLOPT_PROGRESSFUNCTION => static fn ($c, $dlTotal, $dl) => ($dlTotal > $max || $dl > $max) ? 1 : 0,
     ];
 }
 

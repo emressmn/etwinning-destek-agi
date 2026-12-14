@@ -1,0 +1,2 @@
+Otomatik güncelleme PHP 8.1 sunucularda çalışmıyordu; düzeltildi.
+1.2.0 sürümündeki tanıtım sayfası, "Tanıtımı izleyin" bağlantıları, AR-GE açıklama notu ve tasarım satırı bu sürümle birlikte gelir.
