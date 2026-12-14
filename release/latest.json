@@ -1,13 +1,13 @@
 {
  "app": "etd",
- "version": "1.2.1",
+ "version": "1.2.2",
  "date": "2026-12-14",
  "notes": [
-  "Otomatik güncelleme PHP 8.1 sunucularda çalışmıyordu; düzeltildi.",
-  "1.2.0 sürümündeki tanıtım sayfası, \"Tanıtımı izleyin\" bağlantıları, AR-GE açıklama notu ve tasarım satırı bu sürümle birlikte gelir."
+  "Giriş ekranındaki eTwinning logosu geniş ekranlarda yana uzayıp bozuluyordu; artık oranı korunuyor.",
+  "Tanıtım sayfasında ve videonun kapanışında site adresi öne çıkarılmıyor; yerine \"Kayıt olun\" düğmesi var."
  ],
  "min_php": "8.1",
- "base": "https://raw.githubusercontent.com/emressmn/etwinning-destek-agi/2c022f584fe1020ac678e662e2fc8becab197818/www/",
+ "base": "https://raw.githubusercontent.com/emressmn/etwinning-destek-agi/b6674ed0fedd716c2bb20402b787eb73675af372/www/",
  "files": {
   "api.php": "1cd99ce4e01084030b1567abdfb193bacf0a9b26fa779c9774842d49ee3b2a10",
   "app/api/admin.php": "1d8d6b5583063bc469d7b577f6d6d196555eeee9ec1285cba675087876f4410d",
@@ -38,12 +38,12 @@
   "app/presets/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "app/privacy-template.php": "6b8f132f1a0d7b5068afc471e094b5a42cb3a1a57b6d26e7673ef6cbfbacea88",
   "app/schema.php": "c8ccc66ea4a6c95ebc8ea97567c5376042b436d15b09bf25a42b3e5773f54762",
-  "app/version.php": "78fd58978b689e7cfe467ae56b90ec5624e1d8809aa6d7a6b81972427ae7f53d",
+  "app/version.php": "b7b3bf481163ecf4c35f51cc397a88ea6fb27d43d129c74afbba7f91a014926c",
   "assets/brand/etwinning-emblem-dark.png": "8eb8456869ebc0a4f657d6d1646f4d6659c2f69c2e9d7e3d1f3368bb5fc140c7",
   "assets/brand/etwinning-emblem.png": "275ccb7e80f3cd0e16a872890f8c3296caaa03f8862f31bf6c9d90a9aa1b2682",
   "assets/brand/etwinning-logo-dark.png": "11e528223e2839067efeab86af7acf5a48b01e4d0cc8dc1fba56bb3e218ae5b6",
   "assets/brand/etwinning-logo.png": "4a919ecbdb99c10e42a82719c7fc886383d09c51e9350ef6b4736e922b7c08e9",
-  "assets/css/app.css": "01e83c3dcbb6e52658ee79442eb5b5fd623bd412595183c05c32e10c594cbce3",
+  "assets/css/app.css": "7dffff6c2d5b23796f22ec44614777c820ddda1c4aadb74b2199001254f9a11b",
   "assets/fonts/OFL-Lexend.txt": "cdfed8f91b0660b004befb744757918b7c7d40dc2201b6c6d0a86b2fab9408f8",
   "assets/fonts/OFL-SourceSans3.txt": "e86a6cb445bef05a849e6bcf2970e14fd6de8b415d30a593bad3f8888846c6cc",
   "assets/fonts/lexend-latin-500.woff2": "915de77efabd40add87116706113e9f878961c817731e05dd9e60cd69920d89b",
@@ -91,12 +91,12 @@
   "assets/tanitim/ortaklar.webp": "b3150135da5260875921d53c2d370dab6218c7e6fd52ffbacd6cb6cae7a9b3c1",
   "assets/tanitim/poster.webp": "b3624f8a7491e2110b47860d47f702d31d23204a83aab0a82a7aedafce3de2c4",
   "assets/tanitim/talep.webp": "a605cd081788ee8d9178f9552feace22d315d1ce45dab1e7d746c4f77f202d7d",
-  "assets/tanitim/tanitim.mp4": "092bb71d515df6d5739f4d30364bc0928e9f236ef08e6fa2fc2b3d7e627d8f1e",
+  "assets/tanitim/tanitim.mp4": "d89871de82e55701e1e9e9cff9a52d597b67a0d9587a3568a11e9f563dfea313",
   "assets/tanitim/yeni_talep.webp": "da9aa271787bc3c8df510244749a4af512c243f2f6fa0bf758f1ec1c2f70ba22",
   "index.php": "7f021bd01feb5becf7a90f7733da3393bb6a8cccbd4b72ecdb3e6612460e02c2",
   "kurulum.php": "9113c1a7b5e5008b69f819f79795bc88b29bd574ea6d7a2812ba69d9100364f2",
   "manifest.php": "43d78335f9f9986d4292c76cdeee107d8a59d501bb6ed97924cd343f06e8fdad",
   "sw.php": "99f5d5b7b71a66d6ca2ff63a4b77be0d823947aad698dcd66f2d93328691707c",
-  "tanitim.php": "5dbd9b68af2c93dae165427d1a62f593d738eaf25bfe051a1f2dcf7cc66e6b6c"
+  "tanitim.php": "745acc3d789ebf7a1f7115380fed902a1b2e3c34419c2a47bef4828236c14b1b"
  }
 }
