@@ -1,14 +1,13 @@
 {
  "app": "etd",
- "version": "1.2.0",
+ "version": "1.2.1",
  "date": "2026-12-14",
  "notes": [
-  "Yeni tanıtım sayfası: etwinning.temasal.com/tanitim adresinde video, bölümler ve telefona kurulum anlatımı.",
-  "Giriş ekranına ve menüye \"Tanıtımı izleyin\" bağlantısı eklendi.",
-  "Açıklama notu \"Yenimahalle İlçe MEM AR-GE ekibi\" olarak güncellendi; alt bilgiye tasarım satırı eklendi (Site ayarları'ndan değiştirilebilir)."
+  "Otomatik güncelleme PHP 8.1 sunucularda çalışmıyordu; düzeltildi.",
+  "1.2.0 sürümündeki tanıtım sayfası, \"Tanıtımı izleyin\" bağlantıları, AR-GE açıklama notu ve tasarım satırı bu sürümle birlikte gelir."
  ],
  "min_php": "8.1",
- "base": "https://raw.githubusercontent.com/emressmn/etwinning-destek-agi/5c1eebda04abd6013d417920db4060f47e9d2413/www/",
+ "base": "https://raw.githubusercontent.com/emressmn/etwinning-destek-agi/2c022f584fe1020ac678e662e2fc8becab197818/www/",
  "files": {
   "api.php": "1cd99ce4e01084030b1567abdfb193bacf0a9b26fa779c9774842d49ee3b2a10",
   "app/api/admin.php": "1d8d6b5583063bc469d7b577f6d6d196555eeee9ec1285cba675087876f4410d",
@@ -26,7 +25,7 @@
   "app/lib/mail.php": "dd0b011008fec4060e57f31dde866b75c28fc2bc4871bc4e28395bfc50284744",
   "app/lib/notify.php": "7d49a2a9861ee1534374eb5badfd057565e1aa0746831ee70a4e72fa4c66b38d",
   "app/lib/push.php": "874c8a845b5f1d9c73216608a0fbefdf0173cf984fc847c554650dc8dd2d4589",
-  "app/lib/update.php": "719689f456a4039d2fbd3e3878b934e17282a65951eb09e6eb7bb9a428f0cf82",
+  "app/lib/update.php": "38efff41a991d2231834b9080a759b0191f360de106b7ead76e8231f9953d160",
   "app/migrations.php": "1318cb29c8eb06f818cb3958473ddcf0775c851751ceade315dc15767220edfb",
   "app/modules/duyurular.php": "983d796e901dde85f1bbfcb3da90c5f49bc5fee99178bc878f57d57420a98311",
   "app/modules/icerik.php": "4fb96501d64d162cf646965a103266bbcb0225e02619e8ce2d7db42b27dc36d2",
@@ -39,7 +38,7 @@
   "app/presets/index.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "app/privacy-template.php": "6b8f132f1a0d7b5068afc471e094b5a42cb3a1a57b6d26e7673ef6cbfbacea88",
   "app/schema.php": "c8ccc66ea4a6c95ebc8ea97567c5376042b436d15b09bf25a42b3e5773f54762",
-  "app/version.php": "96abf13592d5ac664a1bcaeb36eb894adaa6a91d15977a609aa47e084807793f",
+  "app/version.php": "78fd58978b689e7cfe467ae56b90ec5624e1d8809aa6d7a6b81972427ae7f53d",
   "assets/brand/etwinning-emblem-dark.png": "8eb8456869ebc0a4f657d6d1646f4d6659c2f69c2e9d7e3d1f3368bb5fc140c7",
   "assets/brand/etwinning-emblem.png": "275ccb7e80f3cd0e16a872890f8c3296caaa03f8862f31bf6c9d90a9aa1b2682",
   "assets/brand/etwinning-logo-dark.png": "11e528223e2839067efeab86af7acf5a48b01e4d0cc8dc1fba56bb3e218ae5b6",
