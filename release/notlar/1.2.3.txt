@@ -1,0 +1,2 @@
+Giriş ekranındaki eTwinning logosu artık geniş ekranlarda da kendi oranında görünüyor.
+"Tanıtımı izleyin" bağlantısının alt çizgisi yazı kadar uzun; sayfa boyunca uzamıyor.
